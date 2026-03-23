@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerinta 1</title>
+</head>
+<body>
+    <h1>Sortare Afisare Stergere Editare</h1>
+
+    <form method="POST">
+        <label for="table">Alege tabelul:</label>
+        <select name="table" id="table">
+            <option value="">Alege...</option>
+            {% for table in tables %}
+                <option value="{{ table }}" {% if table == selected_table %}selected{% endif %}>{{ table }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" name="action" value="load">Incarca Tabelul</button>
+        
+        {% if selected_table %}
+        <label for="column">Alege coloana pentru sortare:</label>
+        <select name="column" id="column">
+            <option value="">Alege...</option>
+            {% for column in columns %}
+                <option value="{{ column }}">{{ column }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" name="action" value="sort">Sorteaza</button>
+        {% endif %}
+    </form>
+
+    {% if sorted_data %}
+    <h2>Rezultate {{ 'sortate' if sorted_data else 'încărcate' }}</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                {% for column in columns %}
+                    <th>{{ column }}</th>
+                {% endfor %}
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in sorted_data %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                    <td>
+                        <form method="GET" action="{{ url_for('edit_row', table=selected_table, row_id=row[0]) }}" style="display:inline;">
+                            <button type="submit">Editare</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('delete_row', table=selected_table, row_id=row[0]) }}" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Sigur vrei sa stergi aceasta linie?')">Stergere</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</body>
+</html>

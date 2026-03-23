@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cerinta F</title>
+    <style>
+      .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .table-container {
+        width: 48%;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Utilizarea Vizualizarilor</h1>
+
+    {% if message %}
+    <p><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    <div class="container">
+      <div class="table-container">
+        <h2>Vizualizare Compusa</h2>
+        <form method="POST" action="{{ url_for('cerintaF') }}">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Client</th>
+                <th>Nume</th>
+                <th>Prenume</th>
+                <th>ID Comanda</th>
+                <th>Data Plasarii</th>
+                <th>Actiuni</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in vizualizare_compusa %}
+              <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+                <td>
+                  <form
+                    method="POST"
+                    action="{{ url_for('cerintaF') }}"
+                    style="display: inline"
+                  >
+                    <input
+                      type="hidden"
+                      name="id_comanda"
+                      value="{{ row[3] }}"
+                    />
+                    <button
+                      type="submit"
+                      name="action"
+                      value="delete"
+                      onclick="return confirm('Sigur vrei sa stergi aceasta comanda?')"
+                    >
+                      Sterge
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </form>
+      </div>
+
+      <div class="table-container">
+        <h2>Vizualizare Complexa</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID Client</th>
+              <th>Nume Complet</th>
+              <th>Numar Comenzi</th>
+              <th>Metoda de Plata</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in vizualizare_complexa %}
+            <tr>
+              <td>{{ row[0] }}</td>
+              <td>{{ row[1] }}</td>
+              <td>{{ row[2] }}</td>
+              <td>{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

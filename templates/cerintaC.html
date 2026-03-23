@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cerinta C</title>
+  </head>
+  <body>
+    <h1>
+      Clienti care au platit cu cardul si au comandat mai mult de 1 produs
+    </h1>
+
+    <form method="POST" action="{{ url_for('cerintaC') }}">
+      <p>Apasa pe buton pentru a afisa rezultatele cerintei:</p>
+      <button type="submit">Afiseaza</button>
+    </form>
+
+    {% if results and results|length > 0 %}
+    <h2>Rezultate:</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Nume</th>
+          <th>Prenume</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in results %}
+        <tr>
+          <td>{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>Nu exista rezultate pentru aceasta cerinta.</p>
+    {% endif %}
+  </body>
+</html>
